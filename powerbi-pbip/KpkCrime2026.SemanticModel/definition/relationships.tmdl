@@ -1,0 +1,3 @@
+relationship cb4b4ffd-083f-4b6d-a17c-7e72f07449e9
+	fromColumn: FactFigures.category
+	toColumn: DimCategory.category

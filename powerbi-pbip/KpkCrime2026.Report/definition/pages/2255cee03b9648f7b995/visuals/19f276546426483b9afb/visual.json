@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "19f276546426483b9afb",
+  "position": {
+    "x": 24,
+    "y": 8,
+    "z": 1000,
+    "width": 980,
+    "height": 58,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {}
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Chief Minister tenure vs Governor's Rule",
+                    "textStyle": {
+                      "fontFamily": "Georgia",
+                      "fontSize": "24pt",
+                      "color": "#16130E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "69f291d4164b419b8eae",
+  "position": {
+    "x": 24,
+    "y": 596,
+    "z": 1000,
+    "width": 1232,
+    "height": 72,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {}
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Verdict: early Governor's Rule better on deaths/injuries (fatalities -41%, injured -31%, suicide/VBIED -69% reported), not clearly on attacks (police attacks +16.7%; PICSS/PIPS disagree) \u2014 neither tenure clearly better overall. % change = (after-before)/before. Correlation is not causation.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#16130E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "name": "KpkTheme.json",
+  "dataColors": [
+    "#A61C14",
+    "#B97D10",
+    "#14665A",
+    "#3E4C59",
+    "#6D4A6E",
+    "#6B7245",
+    "#9A917F",
+    "#16130E"
+  ],
+  "background": "#FAF6EE",
+  "foreground": "#16130E",
+  "tableAccent": "#A61C14",
+  "good": "#14665A",
+  "neutral": "#B97D10",
+  "bad": "#A61C14",
+  "maximum": "#A61C14",
+  "center": "#FAF6EE",
+  "minimum": "#14665A",
+  "null": "#9A917F",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Georgia",
+      "fontSize": 32,
+      "color": "#16130E"
+    },
+    "title": {
+      "fontFace": "Georgia",
+      "fontSize": 16,
+      "color": "#16130E"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#5A5344"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#16130E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFDF7"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E3D9C4"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "title": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 11,
+            "fontColor": {
+              "solid": {
+                "color": "#5A5344"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAF6EE"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "fontFamily": "Georgia",
+            "fontSize": 32,
+            "color": {
+              "solid": {
+                "color": "#16130E"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

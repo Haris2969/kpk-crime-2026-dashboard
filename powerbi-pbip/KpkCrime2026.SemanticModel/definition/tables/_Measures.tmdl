@@ -1,0 +1,213 @@
+table _Measures
+	lineageTag: 34b0a8e3-581a-4c9e-a792-c39d3580db7e
+	column _dummy
+		dataType: text
+		isHidden
+		sourceColumn: _dummy
+		summarizeBy: none
+		lineageTag: 9cb3a8ef-fe03-490d-853e-02f618081f3e
+	measure 'Total Registered Cases' = CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Total registered cases")
+		formatString: #,0
+		lineageTag: 2fe346e5-b14a-4efb-ad65-1d580f20cd0a
+	measure 'Category Cases' = CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Registered cases", FactFigures[is_derived] = FALSE)
+		formatString: #,0
+		lineageTag: 89f738a8-00fc-4b7f-bafd-0f0746f375f9
+	measure 'Share of Total %' = DIVIDE([Category Cases], [Total Registered Cases])
+		formatString: 0.0%
+		lineageTag: 2ea42658-6032-466a-bf7a-f1984ebfca7e
+	measure 'Arms + Narcotics Cases' = CALCULATE([Category Cases], DimCategory[category] IN {"Arms Act (illegal weapons)", "Narcotics / drug trafficking"})
+		formatString: #,0
+		lineageTag: ee4fcc69-233f-42f9-8287-de68ad273cdc
+	measure 'Arms + Narcotics Share %' = DIVIDE([Arms + Narcotics Cases], [Total Registered Cases])
+		formatString: 0.0%
+		lineageTag: 729a00a8-6302-4357-a1d7-b136250b8d91
+	measure 'Regulatory Acts Cases' = CALCULATE([Category Cases], DimCategory[group] = "Regulatory Acts")
+		formatString: #,0
+		lineageTag: 08833976-acf8-477b-8133-ef23bf32dbec
+	measure 'Enforcement + Regulatory Cases' = [Arms + Narcotics Cases] + [Regulatory Acts Cases]
+		formatString: #,0
+		lineageTag: d6b77c06-45ae-48fa-8d04-8fd53bd9e202
+	measure 'Life + Property Cases' = CALCULATE([Category Cases], DimCategory[category] IN {"Offences against life & personal safety", "Property-related crime"})
+		formatString: #,0
+		lineageTag: 5b9019a2-4c5d-4b10-996c-0aeadca8f371
+	measure 'Weapons-Drugs per Victim Case' = DIVIDE([Arms + Narcotics Cases], [Life + Property Cases])
+		formatString: 0.00
+		lineageTag: a9154c14-6662-425b-a1a5-3e4a91d3e567
+	measure 'Weapons-Related Cases' = CALCULATE([Category Cases], DimCategory[category] IN {"Arms Act (illegal weapons)", "Aerial firing"})
+		formatString: #,0
+		lineageTag: 653a13c2-fa1b-4472-838b-c8cb68d7dc68
+	measure 'Not Itemised Cases' = CALCULATE([Category Cases], DimCategory[category] = "Not itemised in reports consulted")
+		formatString: #,0
+		lineageTag: e26ac7bb-a534-4e88-b782-28589391709a
+	measure 'Cases per 100k (2023 Census, indicative)' = DIVIDE([Category Cases], 40856097) * 100000
+		formatString: 0.00
+		lineageTag: 6ecccc90-457f-4e63-9d91-ddbdc86ae7b8
+	measure 'Murder Cases' = CALCULATE(SUM(FactFigures[value]), FactFigures[category] = "Murder")
+		formatString: #,0
+		lineageTag: d730c3fb-1240-4ca8-8d88-37079f4f24f5
+	measure 'Serious Accident Share %' = DIVIDE(CALCULATE(SUM(FactFigures[value]), FactFigures[category] = "Serious road accidents"), CALCULATE(SUM(FactFigures[value]), FactFigures[category] = "Road accidents", FactFigures[metric] = "Registered cases"))
+		formatString: 0.0%
+		lineageTag: a746c20f-f635-43ce-97d2-16148ae2c107
+	measure 'Terrorism Incidents 2026' = CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Terrorism-related incidents")
+		formatString: #,0
+		lineageTag: fcd4c78f-868c-42e0-9856-c8c4cb278707
+	measure 'Terrorism Incidents 2025' = CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Terrorism-related incidents (prior year)")
+		formatString: #,0
+		lineageTag: 90a0da3e-b115-46c5-9543-6154096fc843
+	measure 'Terrorism YoY %' = DIVIDE([Terrorism Incidents 2026] - [Terrorism Incidents 2025], [Terrorism Incidents 2025])
+		formatString: 0.0%
+		lineageTag: ad891a67-8961-4331-856b-eeca6d83e581
+	measure 'Police Killed YoY %' = DIVIDE(CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Police personnel killed") - CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Police personnel killed (prior year)"), CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Police personnel killed (prior year)"))
+		formatString: 0.0%
+		lineageTag: 3ea35892-d6f9-4589-b0ff-2f2afa514883
+	measure 'Attacks on Police Share %' = DIVIDE(CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Attacks on police"), [Terrorism Incidents 2026])
+		formatString: 0.0%
+		lineageTag: 9d3186a0-8e63-4177-86f3-a4f41bf2a2d2
+	measure 'DRC Assistance %' = DIVIDE(CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Provided speedy/accessible justice via DRCs"), CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "People approaching Dispute Resolution Councils"))
+		formatString: 0.0%
+		lineageTag: 2eee0121-9743-4bc2-9c7a-bbdcbad02244
+	measure 'Police Access Resolution %' = DIVIDE(CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Police Access Service complaints resolved"), CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Police Access Service complaints received"))
+		formatString: 0.0%
+		lineageTag: 68a63445-b312-458a-9967-59a226f0ef81
+	measure 'Figure Value' = SUM(FactFigures[value])
+		formatString: #,0
+		lineageTag: 0dff3f15-76c0-4e5b-bd50-125814fcedbe
+	measure 'Enforcement + Regulatory Share %' = DIVIDE([Enforcement + Regulatory Cases], [Total Registered Cases])
+		formatString: 0.0%
+		lineageTag: 776ccd4b-24f5-44ee-af3d-6191c6fccbc1
+	measure 'Life + Property Share %' = DIVIDE([Life + Property Cases], [Total Registered Cases])
+		formatString: 0.0%
+		lineageTag: 153c7629-6fde-49c7-b3d7-c02c2c6ba542
+	measure 'Enforcement per Victim Case' = DIVIDE([Enforcement + Regulatory Cases], [Life + Property Cases])
+		formatString: 0.00
+		lineageTag: 56081a2b-6378-40e5-ba5f-fa222210e55f
+	measure 'Top 3 Categories Share %' = DIVIDE(43524 + 30634 + 22253, [Total Registered Cases])
+		formatString: 0.0%
+		lineageTag: 6d9761c5-b0bf-455f-a652-a2665dc8976d
+	measure 'Life Not Itemised Cases' = 19444 - (4235 + 3816 + 864 + 582)
+		formatString: #,0
+		lineageTag: 03706089-1974-4fb6-adee-2a3e5c40dee5
+	measure 'Total per 100k (2023 Census)' = DIVIDE([Total Registered Cases], 40856097) * 100000
+		formatString: 0
+		lineageTag: 89ff33c4-3166-448e-82cd-ff486722ffb2
+	measure 'Murder per 100k (2023 Census)' = DIVIDE([Murder Cases], 40856097) * 100000
+		formatString: 0.0
+		lineageTag: 63db75be-d922-48dc-9421-ceb77ef67cb1
+	measure 'Terrorism Killed 2026' = CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Derived: Terrorism killed (police + civilians)")
+		formatString: #,0
+		lineageTag: 4993e3a4-434b-4927-b900-fcb68ed9e4fd
+	measure 'Terrorism Injured 2026' = CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Derived: Terrorism injured (police + civilians)")
+		formatString: #,0
+		lineageTag: 078142da-d12a-41bb-bc3f-f4102e409455
+	measure 'Casualties per Incident 2026' = DIVIDE([Terrorism Killed 2026] + [Terrorism Injured 2026], [Terrorism Incidents 2026])
+		formatString: 0.00
+		lineageTag: 33a91465-e0dc-4138-938e-f2e0a73344d7
+	measure 'Casualties per Incident 2025' = DIVIDE((137 + 223) + (236 + 570), [Terrorism Incidents 2025])
+		formatString: 0.00
+		lineageTag: 3d260de7-45c9-468d-9822-48373163e870
+	measure 'Police Injured YoY %' = DIVIDE(CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Police personnel injured") - CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Police personnel injured (prior year)"), CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Police personnel injured (prior year)"))
+		formatString: 0.0%
+		lineageTag: 7aa236d6-d0aa-4a9d-bf21-90c931212659
+	measure 'Civilians Killed YoY %' = DIVIDE(CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Civilians killed") - CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Civilians killed (prior year)"), CALCULATE(SUM(FactFigures[value]), FactFigures[metric] = "Civilians killed (prior year)"))
+		formatString: 0.0%
+		lineageTag: 18611b6a-9285-4078-b87e-6ecc79262e02
+	measure 'Tenure Incidents Change %' = DIVIDE(97 - 108, 108)
+		formatString: 0.0%
+		lineageTag: ee1ee3a0-8096-4ec5-8a12-64b0be0c5542
+	measure 'Tenure Police Attacks Change %' = DIVIDE(56 - 48, 48)
+		formatString: 0.0%
+		lineageTag: b2d426b2-eeba-4663-8f40-f1bd84d7a3aa
+	measure 'Tenure Extortion Change %' = DIVIDE(2 - 21, 21)
+		formatString: 0.0%
+		lineageTag: 367813f8-a81e-4efb-a879-1136631023f2
+	measure 'PICSS Attacks Change %' = DIVIDE(109 - 145, 145)
+		formatString: 0.0%
+		lineageTag: 933f272f-be22-4384-97c4-efce46c03436
+	measure 'PICSS Fatalities Change %' = DIVIDE(107 - 251, 251)
+		formatString: 0.0%
+		lineageTag: 1e540231-dbf0-4038-9320-0ffffa604f84
+	measure 'PIPS Attacks Change %' = DIVIDE(37 - 34, 34)
+		formatString: 0.0%
+		lineageTag: adfcbab4-63ce-45fc-85ff-fd67fe39a4df
+	measure 'Itemised Cases' = CALCULATE([Category Cases], DimCategory[category] <> "Not itemised in reports consulted")
+		formatString: #,0
+		lineageTag: 50d8dc10-e19c-4ef9-9135-1c2772cda8f8
+	measure 'Itemisation %' = DIVIDE([Itemised Cases], [Total Registered Cases])
+		formatString: 0.0%
+		lineageTag: 983a1e73-724b-419c-af8c-57109ae1d0c3
+	measure 'Not Itemised Share %' = DIVIDE([Not Itemised Cases], [Total Registered Cases])
+		formatString: 0.0%
+		lineageTag: cae26778-31e1-4834-bb4b-b1efecf74be1
+	measure 'Arms Act per 100k' = DIVIDE(CALCULATE([Category Cases], DimCategory[category] = "Arms Act (illegal weapons)"), 40856097) * 100000
+		formatString: 0.0
+		lineageTag: afb2cac3-53a4-487e-9aaf-587d9018b6e6
+	measure 'Narcotics per 100k' = DIVIDE(CALCULATE([Category Cases], DimCategory[category] = "Narcotics / drug trafficking"), 40856097) * 100000
+		formatString: 0.0
+		lineageTag: 27708bf5-66c3-4689-849c-1c417a0650e6
+	measure 'Life & Safety per 100k' = DIVIDE(CALCULATE([Category Cases], DimCategory[category] = "Offences against life & personal safety"), 40856097) * 100000
+		formatString: 0.0
+		lineageTag: 13bb777a-aa39-485f-9026-cfcbea37e47b
+	measure 'Property per 100k' = DIVIDE(CALCULATE([Category Cases], DimCategory[category] = "Property-related crime"), 40856097) * 100000
+		formatString: 0.0
+		lineageTag: 444d005c-49c9-4d16-b860-2ae229459296
+	measure 'Category Rank' = RANKX(ALL(DimCategory[category]), [Category Cases])
+		formatString: #,0
+		lineageTag: 2f5b08de-ece2-42ee-bab4-745e17289ccb
+	measure 'Arms Arrests per Case %' = DIVIDE(43162, 43524)
+		formatString: 0.0%
+		lineageTag: 25167aaf-18f1-4a97-b466-e4efc245d93a
+	measure 'Narcotics Arrests per Case %' = DIVIDE(23175, 22253)
+		formatString: 0.0%
+		lineageTag: 0e2539e6-ef07-4fd5-925f-02db7570d972
+	measure 'Weapons Items Total' = CALCULATE(SUM(FactFigures[value]), FactFigures[category] = "Weapons recovered", NOT FactFigures[metric] IN {"Rounds of ammunition seized", "Detonators seized", "Dynamite units seized"})
+		formatString: #,0
+		lineageTag: 933c5996-f3fa-46f5-98c2-429ce641f13d
+	measure 'Weapons Items per Arms Case' = DIVIDE([Weapons Items Total], 43524)
+		formatString: 0.00
+		lineageTag: 49d8b0f4-c408-496b-b7b3-d97cde78db8d
+	measure 'Hashish Share of Seized kg %' = DIVIDE(13699.733, 13699.733 + 1467.109 + 597.807 + 395.244)
+		formatString: 0.0%
+		lineageTag: e2dd8112-8b4b-4c06-8f77-74e246838102
+	measure 'DRC Backlog' = 5914 - 4478
+		formatString: #,0
+		lineageTag: a3569684-aece-4cbc-9c80-7bb6b3210406
+	measure 'Police Access Pending %' = DIVIDE(1863, 7654)
+		formatString: 0.0%
+		lineageTag: dba05440-087b-4b4b-8faf-362bd6b17c67
+	measure 'Suicide + IED Share %' = DIVIDE(17 + 187, [Terrorism Incidents 2026])
+		formatString: 0.0%
+		lineageTag: 1e4870a0-92b8-4536-9a37-3e1228b4bc5b
+	measure 'Extortion Arrests per Case %' = DIVIDE(55, 94)
+		formatString: 0.0%
+		lineageTag: c828819c-18bd-40aa-89cb-b33a9401b692
+	measure 'Terrorism Convictions per Trial Case %' = DIVIDE(43, 335)
+		formatString: 0.0%
+		lineageTag: aab6363b-5b11-43a6-91d1-2ac4a8448411
+	measure 'Killed YoY % (Police + Civilians)' = DIVIDE(549 - 360, 360)
+		formatString: 0.0%
+		lineageTag: c1b2fe4c-a0d2-41c7-93bd-cd7c84c48aa2
+	measure 'Injured YoY % (Police + Civilians)' = DIVIDE(1399 - 806, 806)
+		formatString: 0.0%
+		lineageTag: bacf35b9-287b-4e8b-a2d0-9351ce957469
+	measure 'PICSS Fatalities per Attack Before' = DIVIDE(251, 145)
+		formatString: 0.00
+		lineageTag: d2c0d528-954b-440a-b962-64e4fedb2c34
+	measure 'PICSS Fatalities per Attack After' = DIVIDE(107, 109)
+		formatString: 0.00
+		lineageTag: 41ab55a5-14de-46e7-b4c1-d32446f69169
+	measure 'PICSS Attacks per Day Change %' = DIVIDE(109/40 - 145/36, 145/36)
+		formatString: 0.0%
+		lineageTag: 03f4e6a1-e0f4-41df-b03d-2b3a45266ab1
+	measure 'PIPS Attacks per Day Change %' = DIVIDE(37/40 - 34/35, 34/35)
+		formatString: 0.0%
+		lineageTag: 41cfe39a-c515-4b69-99bb-dc9de0ce86e6
+	partition _Measures = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [_dummy = type text], {
+			        {"x"}
+			    })
+			in
+			    Source
+	annotation PBI_ResultType = Table

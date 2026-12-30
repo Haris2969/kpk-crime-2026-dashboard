@@ -1,0 +1,63 @@
+table DimCategory
+	lineageTag: 922c432f-d63d-4fb4-8452-16f2e44a4ad9
+	column category
+		dataType: text
+		sourceColumn: category
+		summarizeBy: none
+		lineageTag: 70be44d6-c588-4b84-83cf-65f9e17d7231
+	column group
+		dataType: text
+		sourceColumn: group
+		summarizeBy: none
+		lineageTag: f27e5d0d-da6f-46cc-a370-8202d303c21f
+	partition DimCategory = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [category = type text, group = type text], {
+			        {"Aerial firing", "Public order"},
+			        {"All crimes", "Total"},
+			        {"Arms Act (illegal weapons)", "Enforcement"},
+			        {"Attacks on police personnel", "Life & safety"},
+			        {"Attempted murder", "Life & safety"},
+			        {"Electricity Act", "Regulatory Acts"},
+			        {"Enforcement (Arms + narcotics)", "Derived"},
+			        {"Enforcement + regulatory", "Derived"},
+			        {"Foreigners Act", "Regulatory Acts"},
+			        {"Gambling", "Public order"},
+			        {"Geo Fact Check windows", "Comparison"},
+			        {"Governance periods", "Comparison"},
+			        {"Governor's Rule period event", "Comparison"},
+			        {"Hotels & Inns Act", "Regulatory Acts"},
+			        {"KP Police comparison", "Comparison"},
+			        {"Khyber Pakhtunkhwa", "Reference"},
+			        {"Life, safety + property", "Derived"},
+			        {"Loudspeaker misuse", "Public order"},
+			        {"Minor road accidents", "Traffic & roads"},
+			        {"Murder", "Life & safety"},
+			        {"Narcotics / drug trafficking", "Enforcement"},
+			        {"Narcotics seizures", "Enforcement"},
+			        {"Not itemised in reports consulted", "Residual (calculated)"},
+			        {"Offences against life & personal safety", "Derived"},
+			        {"Offences against life & personal safety", "Life & safety"},
+			        {"PICSS monthly", "Comparison"},
+			        {"Proclaimed offenders", "Enforcement"},
+			        {"Property-related crime", "Property"},
+			        {"Public order (all)", "Derived"},
+			        {"Public service", "Public service"},
+			        {"Rape", "Life & safety"},
+			        {"Regulatory Acts (all five)", "Derived"},
+			        {"Road accidents", "Traffic & roads"},
+			        {"Sensitive Places Act", "Regulatory Acts"},
+			        {"Serious road accidents", "Traffic & roads"},
+			        {"Tenancy Act", "Regulatory Acts"},
+			        {"Terrorism (separate report)", "Derived"},
+			        {"Terrorism (separate report)", "Terrorism"},
+			        {"Traffic & roads (all)", "Derived"},
+			        {"Traffic violations", "Traffic & roads"},
+			        {"Weapons recovered", "Enforcement"},
+			        {"Weapons-related registrations", "Derived"}
+			    })
+			in
+			    Source
+	annotation PBI_ResultType = Table

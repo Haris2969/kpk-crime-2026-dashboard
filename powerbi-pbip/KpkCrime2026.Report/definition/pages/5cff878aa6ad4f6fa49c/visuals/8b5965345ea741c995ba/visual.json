@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "8b5965345ea741c995ba",
+  "position": {
+    "x": 24,
+    "y": 600,
+    "z": 1000,
+    "width": 1232,
+    "height": 64,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {}
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Calculations: closure = closed / received \u00b7 % change = (2026-2025) / 2025 \u00b7 casualties/incident 0.73 -> 1.12 \u00b7 attacks on police 588/1,740 = 33.8%. Terrorism separate report (1 Jan-15 Dec 2026), never added to 184,492.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#16130E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

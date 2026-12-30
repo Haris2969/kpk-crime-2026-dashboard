@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.1.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Crime in KPK 2026"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ef3104a2-e6fd-4dbc-bd3e-e191d395393b"
+  }
+}

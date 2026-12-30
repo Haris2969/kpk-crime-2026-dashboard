@@ -1,0 +1,234 @@
+// DAX measures — Crime in KPK 2026 v2 (FactFigures from kpk-crime-2026-dataset.csv)
+// Derived: rows in the CSV are flagged is_derived — exclude them from category
+// visuals; the ledger measures below recompute the same values from source rows.
+
+Total Registered Cases =
+CALCULATE ( SUM ( FactFigures[value] ),
+    FactFigures[metric] = "Total registered cases" )
+
+Category Cases =
+CALCULATE ( SUM ( FactFigures[value] ),
+    FactFigures[metric] = "Registered cases",
+    FactFigures[is_derived] = FALSE )
+
+Share of Total % =
+DIVIDE ( [Category Cases], [Total Registered Cases] )
+
+Arms + Narcotics Cases =
+CALCULATE ( [Category Cases],
+    DimCategory[category] IN { "Arms Act (illegal weapons)", "Narcotics / drug trafficking" } )
+
+Arms + Narcotics Share % =
+DIVIDE ( [Arms + Narcotics Cases], [Total Registered Cases] )   // 35.7%
+
+Regulatory Acts Cases =
+CALCULATE ( [Category Cases], DimCategory[group] = "Regulatory Acts" )   // 35,197
+
+Enforcement + Regulatory Cases =
+[Arms + Narcotics Cases] + [Regulatory Acts Cases]   // 100,974 = 54.7%
+
+Life + Property Cases =
+CALCULATE ( [Category Cases],
+    DimCategory[category] IN { "Offences against life & personal safety", "Property-related crime" } )
+    // 27,258 = 14.8%
+
+Weapons-Drugs per Victim Case =
+DIVIDE ( [Arms + Narcotics Cases], [Life + Property Cases] )   // 2.4x
+
+Weapons-Related Cases =
+CALCULATE ( [Category Cases],
+    DimCategory[category] IN { "Arms Act (illegal weapons)", "Aerial firing" } )
+    // 51,793 = 28.1%
+
+Not Itemised Cases =
+CALCULATE ( [Category Cases],
+    DimCategory[category] = "Not itemised in reports consulted" )   // 30,634 = 16.6%
+
+Cases per 100k (2023 Census, indicative) =
+DIVIDE ( [Category Cases], 40856097 ) * 100000
+
+Murder Cases =
+CALCULATE ( SUM ( FactFigures[value] ),
+    FactFigures[category] = "Murder" )
+
+Serious Accident Share % =
+DIVIDE (
+    CALCULATE ( SUM ( FactFigures[value] ),
+        FactFigures[category] = "Serious road accidents" ),
+    CALCULATE ( SUM ( FactFigures[value] ),
+        FactFigures[category] = "Road accidents",
+        FactFigures[metric] = "Registered cases" ) )   // 24.9%
+
+Terrorism Incidents 2026 =
+CALCULATE ( SUM ( FactFigures[value] ),
+    FactFigures[metric] = "Terrorism-related incidents" )
+
+Terrorism Incidents 2025 =
+CALCULATE ( SUM ( FactFigures[value] ),
+    FactFigures[metric] = "Terrorism-related incidents (prior year)" )
+
+Terrorism YoY % =
+DIVIDE ( [Terrorism Incidents 2026] - [Terrorism Incidents 2025],
+         [Terrorism Incidents 2025] )   // +9.6%
+
+Police Killed YoY % =
+DIVIDE (
+    CALCULATE ( SUM ( FactFigures[value] ), FactFigures[metric] = "Police personnel killed" )
+        - CALCULATE ( SUM ( FactFigures[value] ), FactFigures[metric] = "Police personnel killed (prior year)" ),
+    CALCULATE ( SUM ( FactFigures[value] ), FactFigures[metric] = "Police personnel killed (prior year)" ) )
+    // +85.4% — severity rose far faster than incidents
+
+Attacks on Police Share % =
+DIVIDE (
+    CALCULATE ( SUM ( FactFigures[value] ), FactFigures[metric] = "Attacks on police" ),
+    [Terrorism Incidents 2026] )   // 33.8%
+
+DRC Assistance % =
+DIVIDE (
+    CALCULATE ( SUM ( FactFigures[value] ),
+        FactFigures[metric] = "Provided speedy/accessible justice via DRCs" ),
+    CALCULATE ( SUM ( FactFigures[value] ),
+        FactFigures[metric] = "People approaching Dispute Resolution Councils" ) )
+
+Police Access Resolution % =
+DIVIDE (
+    CALCULATE ( SUM ( FactFigures[value] ),
+        FactFigures[metric] = "Police Access Service complaints resolved" ),
+    CALCULATE ( SUM ( FactFigures[value] ),
+        FactFigures[metric] = "Police Access Service complaints received" ) )
+
+// ---- Chart-first rebuild additions (30 Dec 2026) ----
+Figure Value =
+SUM ( FactFigures[value] )
+
+Enforcement + Regulatory Share % =
+DIVIDE ( [Enforcement + Regulatory Cases], [Total Registered Cases] )   // 54.7%
+
+Life + Property Share % =
+DIVIDE ( [Life + Property Cases], [Total Registered Cases] )   // 14.8%
+
+Enforcement per Victim Case =
+DIVIDE ( [Enforcement + Regulatory Cases], [Life + Property Cases] )   // 3.7x
+
+Top 3 Categories Share % =
+DIVIDE ( 43524 + 30634 + 22253, [Total Registered Cases] )   // 52.3% (Pareto)
+
+Life Not Itemised Cases =
+19444 - ( 4235 + 3816 + 864 + 582 )   // 9,947
+
+Total per 100k (2023 Census) =
+DIVIDE ( [Total Registered Cases], 40856097 ) * 100000   // ~452, indicative
+
+Murder per 100k (2023 Census) =
+DIVIDE ( [Murder Cases], 40856097 ) * 100000   // ~9.3, indicative
+
+Terrorism Killed 2026 =
+CALCULATE ( SUM ( FactFigures[value] ),
+    FactFigures[metric] = "Derived: Terrorism killed (police + civilians)" )   // 549
+
+Terrorism Injured 2026 =
+CALCULATE ( SUM ( FactFigures[value] ),
+    FactFigures[metric] = "Derived: Terrorism injured (police + civilians)" )   // 1,399
+
+Casualties per Incident 2026 =
+DIVIDE ( [Terrorism Killed 2026] + [Terrorism Injured 2026],
+         [Terrorism Incidents 2026] )   // 1.12
+
+Casualties per Incident 2025 =
+DIVIDE ( ( 137 + 223 ) + ( 236 + 570 ), [Terrorism Incidents 2025] )   // 0.73
+
+Police Injured YoY % =
+DIVIDE (
+    CALCULATE ( SUM ( FactFigures[value] ), FactFigures[metric] = "Police personnel injured" )
+        - CALCULATE ( SUM ( FactFigures[value] ), FactFigures[metric] = "Police personnel injured (prior year)" ),
+    CALCULATE ( SUM ( FactFigures[value] ), FactFigures[metric] = "Police personnel injured (prior year)" ) )
+    // +133.9%
+
+Civilians Killed YoY % =
+DIVIDE (
+    CALCULATE ( SUM ( FactFigures[value] ), FactFigures[metric] = "Civilians killed" )
+        - CALCULATE ( SUM ( FactFigures[value] ), FactFigures[metric] = "Civilians killed (prior year)" ),
+    CALCULATE ( SUM ( FactFigures[value] ), FactFigures[metric] = "Civilians killed (prior year)" ) )
+    // +32.3%
+
+// Tenure % change = (after - before) / before; windows labelled on visuals
+Tenure Incidents Change % = DIVIDE ( 97 - 108, 108 )          // -10.2% monthly avg
+Tenure Police Attacks Change % = DIVIDE ( 56 - 48, 48 )       // +16.7% monthly avg
+Tenure Extortion Change % = DIVIDE ( 2 - 21, 21 )             // -90.5% monthly avg
+PICSS Attacks Change % = DIVIDE ( 109 - 145, 145 )            // -24.8% (36d vs 40d)
+PICSS Fatalities Change % = DIVIDE ( 107 - 251, 251 )         // -57.4%
+PIPS Attacks Change % = DIVIDE ( 37 - 34, 34 )                 // +8.8% (35d vs 40d)
+
+// ---- Recruiter upgrade additions (30 Dec 2026): rates, ranks, funnels, lethality ----
+
+Itemised Cases =
+CALCULATE([Category Cases], DimCategory[category] <> "Not itemised in reports consulted")   // 153,858
+
+Itemisation % =
+DIVIDE([Itemised Cases], [Total Registered Cases])   // 83.4%
+
+Not Itemised Share % =
+DIVIDE([Not Itemised Cases], [Total Registered Cases])   // 16.6%
+
+Arms Act per 100k =
+DIVIDE(CALCULATE([Category Cases], DimCategory[category] = "Arms Act (illegal weapons)"), 40856097) * 100000   // ~106.5, 2023 Census indicative
+
+Narcotics per 100k =
+DIVIDE(CALCULATE([Category Cases], DimCategory[category] = "Narcotics / drug trafficking"), 40856097) * 100000   // ~54.5 indicative
+
+Life & Safety per 100k =
+DIVIDE(CALCULATE([Category Cases], DimCategory[category] = "Offences against life & personal safety"), 40856097) * 100000   // ~47.6 indicative
+
+Property per 100k =
+DIVIDE(CALCULATE([Category Cases], DimCategory[category] = "Property-related crime"), 40856097) * 100000   // ~19.1 indicative
+
+Category Rank =
+RANKX(ALL(DimCategory[category]), [Category Cases])   // rank within 15 categories
+
+Arms Arrests per Case % =
+DIVIDE(43162, 43524)   // 99.2% persons/cases
+
+Narcotics Arrests per Case % =
+DIVIDE(23175, 22253)   // 104.1% can exceed 100%
+
+Weapons Items Total =
+CALCULATE(SUM(FactFigures[value]), FactFigures[category] = "Weapons recovered", NOT FactFigures[metric] IN {"Rounds of ammunition seized", "Detonators seized", "Dynamite units seized"})   // 63,659 items
+
+Weapons Items per Arms Case =
+DIVIDE([Weapons Items Total], 43524)   // 1.46
+
+Hashish Share of Seized kg % =
+DIVIDE(13699.733, 13699.733 + 1467.109 + 597.807 + 395.244)   // 84.8%, liquor excluded
+
+DRC Backlog =
+5914 - 4478   // 1,436 not assisted
+
+Police Access Pending % =
+DIVIDE(1863, 7654)   // 24.3%
+
+Suicide + IED Share % =
+DIVIDE(17 + 187, [Terrorism Incidents 2026])   // 11.7% of incidents
+
+Extortion Arrests per Case % =
+DIVIDE(55, 94)   // 58.5%
+
+Terrorism Convictions per Trial Case % =
+DIVIDE(43, 335)   // 12.8% as reported
+
+Killed YoY % (Police + Civilians) =
+DIVIDE(549 - 360, 360)   // +52.5% to mid-Dec
+
+Injured YoY % (Police + Civilians) =
+DIVIDE(1399 - 806, 806)   // +73.6% to mid-Dec
+
+PICSS Fatalities per Attack Before =
+DIVIDE(251, 145)   // 1.73, 36d window
+
+PICSS Fatalities per Attack After =
+DIVIDE(107, 109)   // 0.98, 40d window
+
+PICSS Attacks per Day Change % =
+DIVIDE(109/40 - 145/36, 145/36)   // -32.3% per day
+
+PIPS Attacks per Day Change % =
+DIVIDE(37/40 - 34/35, 34/35)   // -4.8% per day
